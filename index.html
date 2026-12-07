@@ -2178,6 +2178,20 @@ window.addEventListener("DOMContentLoaded", () => {
     switchScreen("start");
   }
 });
+ window.addEventListener("DOMContentLoaded", () => {
+  const restored = loadState();
+  if (restored && state.screen === "quiz" && Array.isArray(state.questions) && state.questions.length > 0) {
+    switchScreen("quiz");
+    renderCurrentQuestion();
+    startTimer();
+    showToast("Попередній прогрес тесту успішно відновлено.");
+  } else if (restored && state.screen === "result" && Array.isArray(state.questions) && state.questions.length > 0) {
+    switchScreen("result");
+    renderReport();
+  } else {
+    switchScreen("start");
+  }
+});
 </script>
 </body>
 </html>
